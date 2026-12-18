@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pretty Baby ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #FFD1DC;
+    color: #754b57;
+    overflow-x: hidden;
+}
+
+main {
+    width: min(90%, 650px);
+    margin: 60px auto;
+    text-align: center;
+}
+
+.card {
+    background: #fffafb;
+    border: 1px solid #f5dce4;
+    border-radius: 22px;
+    padding: 45px 30px;
+    box-shadow: 0 10px 35px #e9bfcf55;
+    margin-bottom: 25px;
+}
+
+.small {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #c58b9e;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 58px);
+    font-weight: normal;
+    margin: 22px 0 15px;
+    color: #bd788f;
+}
+
+h2 {
+    font-weight: normal;
+    font-size: 27px;
+    margin-bottom: 18px;
+    color: #bd788f;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+button {
+    border: none;
+    background: #d99bad;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #c47f95;
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none;
+}
+
+.flower {
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.favorites {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.favorites span {
+    background: #fff0f4;
+    border: 1px solid #f4dce4;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.letter {
+    text-align: left;
+    background: #fff6f8;
+    border-radius: 15px;
+    padding: 25px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.music-player {
+    margin-top: 28px;
+    padding: 20px;
+    background: #fff0f4;
+    border: 1px solid #f5dce4;
+    border-radius: 18px;
+}
+
+.music-player p {
+    font-size: 13px;
+    color: #bd788f;
+}
+
+.music-player button {
+    margin-top: 12px;
+}
+
+footer {
+    font-family: Arial, sans-serif;
+    color: #c58b9e;
+    font-size: 12px;
+    padding: 20px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    color: #e6a9bb;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <section class="card">
+        <div class="small">a little something for you</div>
+        <div class="flower">🌷</div>
+
+        <h1>hi, baby. ♡</h1>
+
+        <p>
+            I made this for you.<br>
+            It's nothing big, but I hope it makes you smile.
+        </p>
+
+        <button onclick="openLetter()">open this ♡</button>
+
+        <div class="music-player">
+            <p>🎵 a little song for you</p>
+
+            <audio id="ourMusic" loop>
+                <source src="LANY - Prettiest Thing I’ve Ever Seen Official.mp3" type="audio/mpeg">
+            </audio>
+
+            <button onclick="toggleMusic()" id="musicButton">
+                ▶ play our song
+            </button>
+        </div>
+    </section>
+
+    <section class="card hidden" id="letterSection">
+        <div class="small">from me to you</div>
+        <h2>A little letter</h2>
+
+        <div class="letter">Hey, Pretty Baby.
+
+Baby, I want you to know nga despite everything that's happening right now, wala jud nausab akung feelings para sa imoha. I know nga dili ka ready makig talk karun, and I don't want you to feel nga kinahanglan nimo i set aside imong emotions just to make me feel better. I respect your feelings, baby, and I'm willing to give you the time and space you need. I just hope nga when you're ready, we can talk about everything with calm hearts and open minds.
+your person.
+
+I want to reassure you, baby, nga wala jud koy intention nga makig away nimo or himuon kang daotan sa tanan natong disagreements. You're not my enemy, love. You're the person I want to understand, the person I want to be with, and the person I want to work things out with. Dili nako gusto nga every time naa tay misunderstanding, mag away ta nga murag kinahanglan nato pildihon ang isa't isa. I want us to remember nga kita unta ang magkakampi, even when things get difficult.
+</div>
+
+        <button onclick="showFavorites()">one more thing ♡</button>
+    </section>
+
+    <section class="card hidden" id="favoritesSection">
+        <div class="small">things that remind me of you</div>
+        <h2></h2>
+
+        <p></p>
+
+        <div class="favorites">
+            <span>🌷 Tulips</span>
+            <span>🤍 Lilies</span>
+            <span>🩷 Pink</span>
+            <span>🍵 Matcha</span>
+        </div>
+
+        <div class="flower">💐</div>
+
+        <p>
+            
+        </p>
+
+        <button onclick="showFinal()">last thing ♡</button>
+    </section>
+
+    <section class="card hidden" id="finalSection">
+        <div class="flower">🌸</div>
+
+        <h2>Last baby </h2>
+
+        <p>
+            <br>
+            And baby, I'm genuinely sorry for overthinking and assuming things, especially katong thought nga basin sa lain lalaki ka matulog if dili ka muuli. I know how hurtful and disrespectful that might have sounded. You don't deserve to feel nga I see you that way. I trust you, baby, and I don't want you to question that. Sometimes my fears get the best of me, and instead of communicating properly, I let my thoughts create scenarios nga wala man diay nahitabo. I'm sorry for putting that on you. I know nga dili enough ang pag-ingon nga I trust you if my actions sometimes make you feel otherwise. I want to show you that trust through the way I treat you.
+
+        I miss you so much, baby. I miss you, but more than anything, I want you to feel okay. I wish I could hug you right now and let you know nga wala koy lain gusto kundi magkasinabot ta. But until you're ready, I'll respect your space. You don't have to rush yourself just because I'm missing you.
+
+
+        I love you so much, baby. I hope we don't let this situation become bigger than the love and understanding we have for each other. I don't want us to be against each other. I want us to fix this together, at our own pace. You're still the person I want to come home to, the person I want to share my days with, and the person I want beside me through everything.
+
+
+I'm sorry, baby. I love you, and I hope someday, through my actions and not just my words, you'll never have to question how much I mean that.
+        </p>
+        
+
+        <h1 style="font-size: 35px;">I love you. ♡</h1>
+    </section>
+
+    <footer>made with love, just for you ♡</footer>
+
+</main>
+
+<script>
+function openLetter() {
+    document.getElementById("letterSection").classList.remove("hidden");
+    document.getElementById("letterSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showFavorites() {
+    document.getElementById("favoritesSection").classList.remove("hidden");
+    document.getElementById("favoritesSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showFinal() {
+    document.getElementById("finalSection").classList.remove("hidden");
+    document.getElementById("finalSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function toggleMusic() {
+    const music = document.getElementById("ourMusic");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play().then(() => {
+            button.textContent = "❚❚ pause our song";
+        }).catch(() => {
+            button.textContent = "Couldn't play music";
+        });
+    } else {
+        music.pause();
+        button.textContent = "▶ play our song";
+    }
+}
+
+// Floating petals
+for (let i = 0; i < 18; i++) {
+    let petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.textContent = "✿";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 8) + "s";
+    petal.style.animationDelay = Math.random() * 8 + "s";
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
